@@ -1,0 +1,436 @@
+/* =========================
+   SOBRE (CONTINUIDADE HOME SYSTEM)
+========================= */
+
+.sobre {
+    width: 100%;
+    min-height: 100vh;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 120px 5% 90px;
+
+    background:
+    radial-gradient(circle at bottom, #0f0f0f 0%, #050505 55%, #000 100%);
+}
+
+/* =========================
+   BACKGROUND SYSTEM (IGUAL HOME)
+========================= */
+
+.sobre-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* GRID */
+.sobre-grid {
+    position: absolute;
+    inset: -15%;
+
+    background-image:
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+
+    background-size: 44px 44px;
+
+    opacity: .75;
+
+    mask-image:
+    radial-gradient(circle at center, black 42%, transparent 80%);
+
+    animation: gridMotion 18s linear infinite;
+
+    will-change: transform;
+}
+
+/* LIGHT ORB */
+.sobre-light {
+    position: absolute;
+
+    width: 800px;
+    height: 800px;
+
+    right: -220px;
+    top: 45%;
+
+    border-radius: 50%;
+
+    background:
+    radial-gradient(circle,
+        rgba(255,255,255,.10) 0%,
+        rgba(255,255,255,.04) 40%,
+        transparent 75%
+    );
+
+    filter: blur(100px);
+
+    mix-blend-mode: screen;
+
+    animation: ambientLight 10s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+/* NOISE (igual home) */
+.sobre::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+    url("https://grainy-gradients.vercel.app/noise.svg");
+
+    opacity: .03;
+
+    mix-blend-mode: overlay;
+
+    pointer-events: none;
+}
+
+/* VIGNETTE (igual home depth) */
+.sobre::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+    radial-gradient(circle,
+        transparent 35%,
+        rgba(0,0,0,.7) 100%
+    );
+
+    pointer-events: none;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.sobre-container {
+    width: 100%;
+    max-width: 1480px;
+
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 90px;
+
+    align-items: center;
+
+    position: relative;
+    z-index: 5;
+
+    animation: heroReveal 1.6s cubic-bezier(.16,1,.3,1);
+}
+
+/* =========================
+   LEFT SIDE
+========================= */
+
+.parte-esquerda {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    color: white;
+}
+
+/* TAG (igual badge home) */
+.sobre-tag {
+    padding: 12px 18px;
+
+    border-radius: 999px;
+
+    background: rgba(255,255,255,.05);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    backdrop-filter: blur(12px);
+
+    color: rgba(255,255,255,.75);
+
+    font-size: .85rem;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+
+    margin-bottom: 28px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.sobre-tag::before {
+    content: "";
+
+    position: absolute;
+    top: -120%;
+    left: -30%;
+
+    width: 40%;
+    height: 300%;
+
+    background:
+    linear-gradient(to bottom,
+        transparent,
+        rgba(255,255,255,.12),
+        transparent
+    );
+
+    transform: rotate(24deg);
+
+    animation: badgeReflection 6s linear infinite;
+}
+
+/* TITLE (mesma lógica da home h1) */
+.parte-esquerda h1 {
+    font-size: clamp(4rem, 8vw, 7rem);
+
+    line-height: .92;
+
+    letter-spacing: -5px;
+
+    font-weight: 850;
+
+    margin-bottom: 24px;
+
+    background:
+    linear-gradient(180deg, #fff 0%, rgba(255,255,255,.65));
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: titleFloat 6s ease-in-out infinite;
+}
+
+/* TEXT */
+.parte-esquerda p {
+    max-width: 620px;
+
+    font-size: 1.05rem;
+
+    line-height: 1.85;
+
+    color: rgba(255,255,255,.55);
+
+    margin-bottom: 38px;
+
+    border-left: 2px solid rgba(255,255,255,.10);
+    padding-left: 22px;
+}
+
+/* =========================
+   QUOTE BOX (GLASS CARD)
+========================= */
+
+.meu-lema {
+    width: 100%;
+
+    padding: 28px 30px;
+
+    border-radius: 24px;
+
+    background:
+    linear-gradient(135deg,
+        rgba(255,255,255,.06),
+        rgba(255,255,255,.02)
+    );
+
+    border: 1px solid rgba(255,255,255,.10);
+
+    backdrop-filter: blur(18px);
+
+    margin-bottom: 42px;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: .5s cubic-bezier(.16,1,.3,1);
+}
+
+.meu-lema::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+    radial-gradient(circle at top left,
+        rgba(255,255,255,.10),
+        transparent 60%
+    );
+
+    opacity: 0;
+
+    transition: .5s ease;
+}
+
+.meu-lema:hover {
+    transform: translateX(10px) translateY(-4px);
+
+    border-color: rgba(255,255,255,.18);
+}
+
+.meu-lema:hover::before {
+    opacity: 1;
+}
+
+.meu-lema h2 {
+    font-size: 1.15rem;
+
+    font-weight: 400;
+
+    color: rgba(255,255,255,.85);
+
+    line-height: 1.6;
+
+    font-style: italic;
+}
+
+/* =========================
+   BUTTONS (mesma linguagem da home cards)
+========================= */
+
+.botoes {
+    display: flex;
+    gap: 14px;
+}
+
+.botoes button{
+    height: 56px;
+    padding: 0 34px;
+
+    border-radius: 16px;
+
+    border: 1px solid rgba(255,255,255,.10);
+
+    background: rgba(255,255,255,.05);
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: .45s cubic-bezier(.16,1,.3,1);
+}
+
+.botoes button::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(180deg,
+        rgba(255,255,255,.10),
+        transparent
+    );
+
+    opacity: 0;
+
+    transition: .4s ease;
+}
+
+.botoes button:hover {
+    transform: translateY(-6px);
+
+    border-color: rgba(255,255,255,.25);
+
+    background: rgba(255,255,255,.09);
+}
+
+.botoes button:hover::before {
+    opacity: 1;
+}
+
+/* =========================
+   RIGHT IMAGE (DEPTH STYLE HOME)
+========================= */
+
+.parte-direita {
+    display: flex;
+    justify-content: center;
+
+    perspective: 1200px;
+}
+
+.parte-direita img {
+    width: 420px;
+
+    border-radius: 32px;
+
+    border: 1px solid rgba(255,255,255,.10);
+
+    box-shadow: 0 50px 120px rgba(0,0,0,.65);
+
+    transform: rotateY(-6deg) rotateX(6deg);
+
+    transition: .8s cubic-bezier(.16,1,.3,1);
+
+    filter: brightness(.9) contrast(1.05);
+}
+
+.parte-direita img:hover {
+    transform: rotateY(0) rotateX(0) scale(1.03);
+
+    border-color: rgba(255,255,255,.25);
+
+    filter: none;
+}
+
+
+/* =========================
+   SCROLL REVEAL (BASE)
+========================= */
+
+.sobre-container {
+    opacity: 0;
+    transform: translateY(80px) scale(.98);
+    filter: blur(12px);
+
+    transition:
+        opacity 1.2s cubic-bezier(.16,1,.3,1),
+        transform 1.2s cubic-bezier(.16,1,.3,1),
+        filter 1.2s ease;
+}
+
+/* estado ativo (quando entra na tela) */
+.sobre-container.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* opcional: entrada escalonada nos elementos */
+.parte-esquerda > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s cubic-bezier(.16,1,.3,1);
+}
+
+.sobre-container.show .parte-esquerda > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.parte-direita {
+    opacity: 0;
+    transform: translateX(60px) scale(.95);
+    transition: 1.2s cubic-bezier(.16,1,.3,1);
+}
+
+.sobre-container.show .parte-direita {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
